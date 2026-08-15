@@ -8,9 +8,9 @@ Dos archivos que no vienen del repositorio original y que se agregaron acá:
 | `taxonomy_spanish.json` | Los valores de filtro: 10 partes del cuerpo, 19 músculos, 34 equipamientos |
 
 Los textos salen de la API de [WorkoutX](https://workoutxapp.com) pedidos con
-`lang=es`. Las imágenes son las de este mismo repositorio, referenciadas por URL
-de jsDelivr contra un commit fijo, así que un ejercicio trae todo resuelto y no
-hay que cruzar nada.
+`lang=es`. Las imágenes son las de este mismo repositorio: cada ejercicio trae la
+ruta de su archivo ya resuelta, así que no hay que cruzar nada contra el índice
+original.
 
 ## Un ejercicio
 
@@ -24,8 +24,8 @@ hay que cruzar nada.
   "secondaryMuscles": ["Tríceps", "Hombros"],
   "instructions": ["Ajusta la máquina a la altura deseada…"],
   "description": "Fondos asistidos de pecho (de rodillas) es un ejercicio…",
-  "imageUrl": "https://cdn.jsdelivr.net/gh/hasaneyldrm/exercises-dataset@<commit>/images/0009-PAgTVaK.jpg",
-  "gifUrl": "https://cdn.jsdelivr.net/gh/hasaneyldrm/exercises-dataset@<commit>/videos/0009-PAgTVaK.gif",
+  "imagePath": "/images/0009-PAgTVaK.jpg",
+  "gifPath": "/videos/0009-PAgTVaK.gif",
   "difficulty": "principiante",
   "mechanic": "multiarticular (compound)",
   "force": "empuje",
@@ -36,8 +36,16 @@ hay que cruzar nada.
 }
 ```
 
-`imageUrl` y `gifUrl` son `null` en tres ejercicios (`5202`, `5203`, `5204`) que
-la API tiene y este repositorio de imágenes no.
+`imagePath` y `gifPath` son rutas dentro de este repositorio, no URLs: el prefijo
+va aparte y lo arma quien consume el archivo. Repetirlo en cada ejercicio
+agregaba 269 KB sobre menos de dos megas.
+
+```
+https://cdn.jsdelivr.net/gh/hasaneyldrm/exercises-dataset@<commit> + imagePath
+```
+
+Los dos son `null` en tres ejercicios (`5202`, `5203`, `5204`) que la API tiene y
+este repositorio de imágenes no.
 
 ## Cómo consumirlo
 
