@@ -41,11 +41,14 @@ va aparte y lo arma quien consume el archivo. Repetirlo en cada ejercicio
 agregaba 269 KB sobre menos de dos megas.
 
 ```
-https://cdn.jsdelivr.net/gh/hasaneyldrm/exercises-dataset@<commit> + imagePath
+https://cdn.jsdelivr.net/gh/mavi3/exercises-dataset-spanish@<commit> + imagePath
 ```
 
-Los dos son `null` en tres ejercicios (`5202`, `5203`, `5204`) que la API tiene y
-este repositorio de imágenes no.
+El prefijo apunta a este repositorio y no al original porque las imágenes de
+`5203` (Face pull en polea) se agregaron acá y allá no existen.
+
+Los dos son `null` en dos ejercicios (`5202`, `5204`) que la API tiene y este
+repositorio de imágenes no.
 
 ## Cómo consumirlo
 
